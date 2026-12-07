@@ -1,81 +1,156 @@
-# AI Hospital Management System
+# Panchakarma Management System
+### Smart Digital Platform for Panchakarma Therapy Management | Smart India Hackathon (SIH) 2025
 
-A role-based healthcare management web application built with React, TypeScript, and Vite. It provides separate workspaces for medical officers and personnel, health-record views, appointment scheduling, document workflows, health insights, and an in-app health assistant.
+A patient-centric digital platform concept designed to modernize Panchakarma therapy operations through therapy scheduling, patient communication, progress tracking, and practitioner workflows. This project is aligned with the SIH 2025 problem statement for dedicated Panchakarma Management Software.
 
-> **Project status:** This repository contains a frontend/demo foundation. Authentication currently uses hard-coded demo users, and the chatbot uses predefined client-side responses. Do not treat the current demo as a production clinical system.
+> **Implementation note:** The repository currently contains a React/TypeScript healthcare dashboard prototype with medical-officer and personnel workspaces, health records, charts, document workflows, and a demo assistant. Panchakarma-specific scheduling, notification channels, and feedback workflows below describe the target SIH solution scope; do not assume they are fully implemented until verified in the application and connected services.
 
-## Overview
+## 1. SIH 2025 Problem Statement
+### Background
 
-The application presents different dashboard experiences based on the signed-in user's role:
+Panchakarma is gaining global recognition for detoxification, rejuvenation, and chronic disease management. Its growing adoption contributes to the expansion of the Ayurveda sector, with the SIH problem statement highlighting a projected USD 16 billion Ayurveda market by 2026. However, many Panchakarma centres lack dedicated management software, resulting in:
 
-- **Medical Officer:** dashboard, population analytics, AME management, health alerts, personnel/patient details, document upload, reports, and settings.
-- **Personnel:** personal dashboard, AME scheduling, health records, AI health prediction interface, document upload, profile, and settings.
-- **Shared experience:** responsive navigation, sidebar, notifications/toasts, and a chat-style health assistant with browser speech input/output support where available.
+- Inefficient manual scheduling and documentation.
+- Inconsistent therapy quality and delivery across centres.
+- Limited digital patient management and continuity of care.
+- Difficulty communicating procedure-specific precautions.
+- Limited visibility into therapy progress, patient feedback, and recovery milestones.
 
-## Features
+Advances in healthcare IT and digital therapeutics create an opportunity to combine the authenticity of traditional Panchakarma practice with the efficiency of modern digital systems.
 
-### Personnel workspace
-- Personnel dashboard and profile
-- Health records and health-status information
-- AME appointment/schedule interface
-- AI health-prediction interface
-- Medical document upload and document-detail views
-- Health data collection, progress, and vital display components
-- Account settings
+### Problem to Solve
 
-### Medical officer workspace
-- Medical officer dashboard
-- Population analytics and health-trend visualisations
-- AME/personnel management
-- Health alerts and reports
-- Personnel and other-patient detail views
-- Document upload and settings
+Develop dedicated Panchakarma Management Software that helps patients and practitioners plan and manage therapy sessions, receive timely pre- and post-procedure instructions, monitor progress, and communicate feedback throughout the treatment journey.
 
-### AI health assistant
-- Chat-style assistant interface
-- Predefined responses for appointments, health records, symptoms, documents, and navigation
-- Optional browser speech recognition and text-to-speech, depending on browser support
+## 2. Proposed Solution
 
-**Important:** The current chatbot is rule-based, not a connected generative-AI service. Health prediction features are not a substitute for a qualified medical professional.
+The proposed platform centralizes the Panchakarma care journey—from patient registration and therapy planning to session completion, precautions, feedback, and recovery tracking.
 
-## Tech Stack
+### Core objectives
+- Digitize patient and therapy records.
+- Simplify therapy scheduling for patients and practitioners.
+- Send timely, configurable reminders and precaution instructions.
+- Improve visibility into session status and treatment progress.
+- Capture patient-reported symptoms, side effects, and improvements.
+- Help practitioners review therapy plans and precautions using patient feedback.
+- Support consistent, traceable workflows across Panchakarma centres.
 
-| Area | Technologies |
+## 3. Key Features and Modules
+### A. Automated Therapy Scheduling
+- Create and maintain patient therapy plans.
+- Schedule, reschedule, and view upcoming therapy sessions.
+- Provide practitioners with a consolidated schedule.
+- Let patients view upcoming sessions and relevant instructions.
+- Track session status: scheduled, completed, rescheduled, or cancelled.
+- Help prevent scheduling conflicts and missed sessions.
+
+### B. Pre- and Post-Procedure Notification System
+- Send reminders before scheduled therapy sessions.
+- Share practitioner-approved pre-procedure precautions.
+- Send post-procedure care instructions after a session.
+- Remind patients about follow-up sessions and recovery check-ins.
+- Support configurable channels: in-app notifications, SMS, and email.
+- Maintain notification history and delivery status.
+
+Precaution content must be configured and approved by qualified practitioners. The software must not independently prescribe or alter medical instructions.
+
+### C. Real-Time Therapy Tracking
+- Display each patient's therapy plan and completed/upcoming sessions.
+- Let practitioners update session progress.
+- Show treatment milestones and recovery check-ins.
+- Give patients a clear view of their therapy journey.
+- Highlight pending sessions and feedback requiring practitioner review.
+
+### D. Visualization and Progress Analytics
+- Use charts and progress indicators to summarize patient-reported changes over time.
+- Visualize session completion and therapy-plan progress.
+- Display trends from patient feedback and recorded observations.
+- Help practitioners review progress across an individual treatment plan.
+
+Visualizations should distinguish patient-reported information from clinically assessed measurements. They must not imply a diagnosis or guaranteed treatment outcome.
+
+### E. Integrated Patient Feedback Loop
+- Allow patients to submit feedback after each therapy session.
+- Capture symptoms, discomfort, side effects, and perceived improvements.
+- Associate feedback with the relevant therapy session.
+- Flag feedback for practitioner review.
+- Let practitioners decide whether schedules or precaution plans need adjustment.
+- Preserve a history of changes for continuity and accountability.
+
+### F. Patient and Practitioner Workspaces
+**Patient workspace**
+- View profile and therapy history.
+- View upcoming and completed sessions.
+- Receive pre- and post-procedure precautions.
+- Track progress and recovery milestones.
+- Submit session feedback and report concerns.
+
+**Practitioner workspace**
+- View patient information and therapy schedules.
+- Create and manage therapy plans and sessions.
+- Record session completion and practitioner observations.
+- Select or configure approved precaution instructions.
+- Review patient feedback and progress visualizations.
+- Follow up on alerts or feedback requiring attention.
+
+**Centre administrator workspace (proposed)**
+- Manage centre users and practitioner access.
+- Maintain therapy/service information and operating schedules.
+- Review centre-level appointment and activity summaries.
+- Manage notification preferences and operational settings.
+
+## 4. Typical User Workflow
+1. **Patient registration:** Create a patient profile and record relevant information with appropriate consent.
+2. **Consultation and therapy planning:** A qualified practitioner assesses the patient and prepares the therapy plan.
+3. **Session scheduling:** The practitioner or authorized staff schedules sessions; the patient can view the plan.
+4. **Pre-session reminder:** The system sends the approved date, time, and pre-procedure precautions through the selected channel.
+5. **Therapy session:** The practitioner conducts the session and updates its status and relevant notes.
+6. **Post-session instructions:** The system shares approved post-procedure precautions and follow-up guidance.
+7. **Patient feedback:** The patient reports symptoms, side effects, or improvements after the session.
+8. **Progress review:** The practitioner reviews feedback and progress visualizations and makes clinically appropriate changes.
+9. **Ongoing care:** The platform updates the therapy timeline and schedules subsequent sessions or follow-ups.
+
+## 5. Expected Outcomes
+- Reduced manual effort in scheduling and documentation.
+- Fewer missed sessions through reminders and clear schedules.
+- More consistent communication of practitioner-approved precautions.
+- Better visibility into therapy progress for patients and practitioners.
+- Faster identification and review of patient-reported concerns.
+- Improved continuity, traceability, and patient engagement.
+
+## 6. Technology Stack
+| Layer | Technology |
 |---|---|
 | Frontend | React 18, TypeScript |
-| Build tooling | Vite 5, SWC |
+| Build tool | Vite 5 with SWC |
 | Styling | Tailwind CSS 3 |
-| UI components | shadcn/ui-style components, Radix UI |
-| Icons | Lucide React |
+| UI primitives | Radix UI and shadcn/ui-style components |
 | Routing | React Router |
-| Server state utilities | TanStack Query |
+| Data/state utilities | TanStack Query |
 | Charts | Recharts |
-| Forms and validation | React Hook Form, Zod, `@hookform/resolvers` |
-| Backend integration package | Supabase JavaScript client |
-| Notifications | Sonner and toast components |
+| Forms and validation | React Hook Form, Zod |
+| Backend integration | Supabase JavaScript client |
+| Notifications/toasts | Sonner and toast components |
 
-## Project Structure
+**Integration-dependent capabilities:** Persistent patient and therapy data, secure role-based access, scheduled notification delivery, and SMS/email providers require backend schema, policies, secrets, and service configuration. A client library or UI component alone does not mean an integration is operational.
 
+## 7. Repository Structure
 ```text
 AI-Hospital/
 ├── public/                       # Static assets
 ├── src/
 │   ├── components/
-│   │   ├── medical/              # Medical officer dashboard and tools
+│   │   ├── medical/              # Medical officer dashboard and health tools
 │   │   ├── personnel/            # Personnel dashboard and health workflows
 │   │   ├── ui/                   # Reusable UI components
-│   │   ├── Chatbot.tsx           # Health assistant interface
-│   │   ├── Dashboard.tsx         # Role-based dashboard shell
+│   │   ├── Chatbot.tsx           # Assistant interface
+│   │   ├── Dashboard.tsx         # Dashboard shell
 │   │   ├── LoginPage.tsx         # Demo login interface
 │   │   ├── Navbar.tsx
 │   │   └── Sidebar.tsx
-│   ├── contexts/
-│   │   └── AuthContext.tsx       # Current demo authentication state
-│   ├── integrations/
-│   │   └── supabase/             # Supabase client and generated types
-│   ├── pages/
-│   │   ├── Index.tsx             # Authentication-based entry page
-│   │   └── NotFound.tsx
+│   ├── contexts/                 # Authentication context
+│   ├── integrations/supabase/    # Supabase client and database types
+│   ├── pages/                    # Application pages
 │   ├── hooks/                    # Shared React hooks
 │   ├── lib/                      # Utilities
 │   ├── App.tsx                   # Providers and routes
@@ -84,21 +159,16 @@ AI-Hospital/
 │   ├── config.toml
 │   └── functions/
 │       └── ai-health-prediction/ # Supabase Edge Function
-├── index.html
 ├── package.json
 ├── tailwind.config.ts
 └── vite.config.ts
 ```
 
-## Prerequisites
-
+## 8. Getting Started
+### Prerequisites
 - Node.js 18 or later
 - npm
 - Git
-
-The repository includes `package-lock.json` and `bun.lockb`. The setup below uses npm.
-
-## Getting Started
 
 ### 1. Clone the repository
 ```bash
@@ -111,28 +181,26 @@ cd AI-Hospital
 npm install
 ```
 
-### 3. Configure environment variables
-
-The project includes a Supabase client integration. For local configuration, create a `.env` file:
+### 3. Configure Supabase
+Create a .env file in the project root:
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_or_publishable_key
 ```
 
-Update `src/integrations/supabase/client.ts` to read the variables with `import.meta.env`, for example:
+The Supabase client currently has its project URL and publishable/anonymous key defined in src/integrations/supabase/client.ts. For environment-based configuration, update it to use import.meta.env:
 ```ts
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 ```
 
-Do not expose a Supabase service-role key or private secret in frontend code. The current checked-in client file contains a project URL and a publishable/anonymous key. Rotate or replace credentials if they were not intended to be public, and ensure `.env` is ignored by Git.
+Never put a Supabase service-role key or private secret in frontend code. Ensure .env is excluded from version control. Configure database tables, Row Level Security policies, and Edge Function settings before connecting real patient data.
 
-### 4. Start the development server
+### 4. Run the development server
 ```bash
 npm run dev
 ```
-
-Vite prints the local URL, usually `http://localhost:5173`.
+Open the local URL printed by Vite, typically http://localhost:5173.
 
 ### 5. Build and preview
 ```bash
@@ -140,64 +208,64 @@ npm run build
 npm run preview
 ```
 
-### 6. Run lint checks
+### 6. Lint
 ```bash
 npm run lint
 ```
 
-## Demo Login
+## 9. Demo Login
 
-The current `AuthContext` implements mock authentication. Use either demo account:
-
+The current application authentication is mock/demo authentication implemented in src/contexts/AuthContext.tsx.
 | Role | Email | Password |
 |---|---|---|
-| Medical Officer | `dr.johnson@dockyard.com` | `password123` |
-| Personnel | `john.smith@dockyard.com` | `password123` |
+| Medical Officer | dr.johnson@dockyard.com | password123 |
+| Personnel | john.smith@dockyard.com | password123 |
 
-The login state is stored in browser `localStorage` under `healthapp_user`. These credentials are for local demonstration only. Replace this implementation with secure, server-validated authentication before deployment. Do not use the demo accounts to protect real patient information.
+Demo user state is stored in browser localStorage under healthapp_user. These credentials are for demonstration only and must not be used for real patient records or a public production deployment.
 
-## Supabase
+## 10. Current Implementation Status
 
-The repository includes a Supabase client integration in `src/integrations/supabase/`, project configuration in `supabase/config.toml`, and an Edge Function directory named `ai-health-prediction`.
+The repository is an evolving prototype. Existing code includes role-oriented medical/personnel dashboards, health-related components, chart components, document workflows, a demo login flow, a client-side assistant, and a Supabase client/Edge Function scaffold.
 
-The committed TypeScript database types currently describe no application tables. Configure the required database schema, access policies, and Edge Function secrets/dependencies in your Supabase project before relying on backend workflows. Review the Edge Function implementation and deployment requirements before deploying it.
+The SIH solution scope includes Panchakarma-specific therapy-plan management, patient/practitioner scheduling, configurable in-app/SMS/email notifications, real-time session tracking, progress visualization, and a patient feedback loop. Treat these as target capabilities until each is implemented, connected to persistent data, and tested end to end.
 
-## Available npm Scripts
+## 11. Privacy, Safety, and Clinical Disclaimer
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build |
-| `npm run build:dev` | Build using Vite development mode |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint |
+This project is not a certified medical device or a substitute for professional clinical judgment. Panchakarma plans and precautions must be determined or approved by qualified practitioners. Before real-world deployment:
+- Implement secure authentication and server-enforced role-based authorization.
+- Apply Supabase Row Level Security and least-privilege access to patient data.
+- Obtain and record appropriate patient consent.
+- Protect sensitive health information in transit and at rest.
+- Secure document uploads and validate files server-side.
+- Use approved, configurable notification templates and protect message contents.
+- Maintain audit logs for access, therapy-plan changes, and clinical records.
+- Provide escalation paths for reported side effects or urgent concerns.
+- Test scheduling, reminders, delivery failures, access controls, backups, and recovery.
+- Review applicable healthcare, privacy, and data-protection requirements.
 
-## Security and Medical Disclaimer
+Do not use automated notifications, charts, or patient feedback summaries as a diagnosis or replacement for practitioner review. Patients with urgent or severe symptoms should seek appropriate medical care.
 
-This project is a software demonstration and is not certified for clinical use. Before handling real patient or employee health information:
+## 12. Future Enhancements
+- Multi-centre and multi-branch support.
+- Patient self-service booking requests and practitioner approval workflows.
+- Calendar synchronization and conflict-aware scheduling.
+- Notification delivery tracking, retry handling, and patient channel preferences.
+- Practitioner-approved precaution template library by therapy and treatment stage.
+- Patient progress timelines and configurable recovery milestones.
+- Feedback triage and practitioner follow-up queues.
+- Reports for centre operations and therapy completion trends.
+- Localization for regional languages and accessible patient interfaces.
 
-- Implement production-grade authentication, role-based authorization, and session management.
-- Enforce Supabase Row Level Security (RLS) and least-privilege access.
-- Store sensitive files securely and validate uploads server-side.
-- Keep secrets out of frontend bundles and source control.
-- Add audit logging, backups, retention controls, and privacy/security reviews.
-- Validate AI-generated output with qualified medical professionals.
-- Do not use predictions or chatbot responses as diagnosis, treatment, or emergency guidance.
-
-For emergencies, contact local emergency services or seek immediate professional care.
-
-## Contributing
-
+## 13. Contributing
 1. Fork the repository.
-2. Create a feature branch: `git checkout -b feat/your-feature`.
+2. Create a feature branch: git checkout -b feat/your-feature.
 3. Make and test your changes.
-4. Run `npm run lint` and `npm run build`.
-5. Open a pull request describing the changes.
+4. Run npm run lint and npm run build.
+5. Open a pull request describing your changes.
 
 ## License
-
 No license is currently specified in this repository. Unless a license is added, the default copyright rules apply and reuse is not automatically permitted.
 
 ---
-
-**Repository:** [Dev-raj3868/AI-Hospital](https://github.com/Dev-raj3868/AI-Hospital)
+**Project repository:** https://github.com/Dev-raj3868/AI-Hospital
+**Challenge:** Smart India Hackathon 2025 — Panchakarma Management Software
